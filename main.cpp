@@ -5,6 +5,20 @@ int main() {
     int* pointerArray[24] = {};
     int n = 24;
 
+    for (int i = 0; i < n; ++i) {
+	    int rank = codeArray[i];
+	    pointerArray[rank - 1] = &codeArray[i];
+}
+
+    for (int i = 0; i < n; ++i) {
+	    char ch = static_cast<char>(*(pointerArray[i] + n));
+	    std::cout << ch;
+}
+    std::cout << '\n';
+    return 0;
+}
+
+
     // TODO: Implement the main function to print out secret code from codeArray using pointerArray.
 
     //  1) Build an index map:
@@ -15,5 +29,3 @@ int main() {
     //     Iterate index of pointerArray i from 0 to n-1.
     //     For each i, move forward by n elements to reach the paired ASCII code in the second half of codeArray.
     //     Convert that ASCII value to a character and print it.
-
-}
