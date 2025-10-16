@@ -1,6 +1,6 @@
 
 CXX      := g++
-CXXFLAGS := -std=c++23 -O2 -Wall -Wextra -pedantic -Ithird_party/stb
+CXXFLAGS := -O2 -Wall -Wextra -pedantic -Ithird_party/stb
 LDFLAGS  :=
 TARGET   := main
 
