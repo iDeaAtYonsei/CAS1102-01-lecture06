@@ -5,6 +5,14 @@ int main() {
     int* pointerArray[24] = {};
     int n = 24;
 
+
+
+    for (int* p = codeArray; p < codeArray + n ; p++) pointerArray[(*p) - 1] = p;
+    for (int i = 0; i < n; i++) std::cout << (char)pointerArray[i][n];
+
+  
+
+
     // TODO: Implement the main function to print out secret code from codeArray using pointerArray.
 
     //  1) Build an index map:
