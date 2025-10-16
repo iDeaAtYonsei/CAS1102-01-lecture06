@@ -6,7 +6,16 @@ int main() {
     int n = 24;
 
     // TODO: Implement the main function to print out secret code from codeArray using pointerArray.
-
+    for(int i=0;i<n;i++){
+        int* a=&(codeArray[i]);
+        pointerArray[*a-1]=a;
+    }
+    for(int i=0;i<n;i++){
+        pointerArray[i]+=n;
+    }
+    for(int i=0;i<n;i++){
+        std::cout <<static_cast<char>(*pointerArray[i]);
+    }
     //  1) Build an index map:
     //     Scan the first half of codeArray. Each position p contains a rank from 1 to n.
     //     At index i of pointerArray, store a pointer to the cell in ascending order of rank.
