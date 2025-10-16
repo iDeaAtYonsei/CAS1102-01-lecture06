@@ -4,7 +4,22 @@ int main() {
     int codeArray[48] = {16, 6, 19, 24, 14, 11, 18, 12, 15, 17, 2, 13, 22, 7, 10, 3, 23, 5, 20, 8, 9, 1, 4, 21, 116, 108, 32, 33, 104, 119, 101, 105, 32, 104, 111, 116, 97, 117, 32, 111, 109, 32, 101, 99, 107, 71, 100, 120};
     int* pointerArray[24] = {};
     int n = 24;
+    for (int rank = 1; rank <= n; ++rank) {
+	for (int p = 0; p < n; ++p) {
+	    if (codeArray[p] == rank) {
+		pointerArray[rank - 1] = &codeArray[p];
+		break;
+	    }
+	}
+    }
 
+    for (int i = 0; i < n; ++i) {
+	int* ascii_char_pointer = pointerArray[i] + n;
+	std::cout << (char)*ascii_char_pointer;
+    }
+    std::cout << std::endl;
+    return 0;
+}
     // TODO: Implement the main function to print out secret code from codeArray using pointerArray.
 
     //  1) Build an index map:
@@ -16,4 +31,4 @@ int main() {
     //     For each i, move forward by n elements to reach the paired ASCII code in the second half of codeArray.
     //     Convert that ASCII value to a character and print it.
 
-}
+
