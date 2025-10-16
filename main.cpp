@@ -11,9 +11,25 @@ int main() {
     //     Scan the first half of codeArray. Each position p contains a rank from 1 to n.
     //     At index i of pointerArray, store a pointer to the cell in ascending order of rank.
 
+    for (int i = 0; i < n; ++i) {
+        int rank = codeArray[i];
+        int* dataPointer = &codeArray[i + n];
+        pointerArray[ rank - 1] = dataPointer;
+    
+    }
+
     //  2) Decode and print:
     //     Iterate index of pointerArray i from 0 to n-1.
     //     For each i, move forward by n elements to reach the paired ASCII code in the second half of codeArray.
     //     Convert that ASCII value to a character and print it.
+
+    for (int i = 0; i < n; ++i) {
+        std::cout << static_cast<char>(*pointerArray[i]);
+        
+    }
+
+    std::cout << std::endl;
+
+    return 0;
 
 }
