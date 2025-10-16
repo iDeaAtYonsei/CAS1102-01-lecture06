@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/imansyafiquesyahriman/CAS1102-01-lecture06/main'
+relocations:     []
+...
