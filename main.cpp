@@ -16,4 +16,18 @@ int main() {
     //     For each i, move forward by n elements to reach the paired ASCII code in the second half of codeArray.
     //     Convert that ASCII value to a character and print it.
 
+    // ----- implementation starts -----
+    // rank = codeArray[i] (1..n)
+    // pointerArray[rank-1] -> address of the paired ASCII (n + i)
+    for (int i = 0; i < n; i++) {
+        pointerArray[ codeArray[i] - 1 ] = &codeArray[ n + i ];
+    }
+
+    for (int i = 0; i < n; i++) {
+        std::cout << char(*pointerArray[i]);
+    }
+    std::cout << std::endl;
+    // ----- implementation ends -----
+
+    return 0;
 }
