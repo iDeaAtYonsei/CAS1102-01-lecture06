@@ -15,5 +15,20 @@ int main() {
     //     Iterate index of pointerArray i from 0 to n-1.
     //     For each i, move forward by n elements to reach the paired ASCII code in the second half of codeArray.
     //     Convert that ASCII value to a character and print it.
+;
 
+
+    for (int i = 0; i < n; ++i) {
+        int rank = codeArray[i];      
+        pointerArray[rank - 1] = &codeArray[i];
+    }
+
+    for (int i = 0; i < n; ++i) {
+        int idx = static_cast<int>(pointerArray[i] - &codeArray[0]);
+        int ascii = codeArray[idx + n];
+        cout << static_cast<char>(ascii);
+    }
+    cout << '\n';
+    return 0;
+}
 }
